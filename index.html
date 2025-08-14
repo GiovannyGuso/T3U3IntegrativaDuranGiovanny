@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PWA Showcase – Tracker de Hábitos</title>
+  <meta name="theme-color" content="#006935" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <!-- Import map para resolver 'lit' en proyectos estáticos sin bundler -->
+  <script type="importmap">
+  {
+    "imports": {
+      "lit": "https://unpkg.com/lit@3/index.js?module"
+    }
+  }
+  </script>
+
+  <style>
+    :root { --header-bg:#fff; --header-text:#000; }
+    body { margin:0; font-family: system-ui, Arial, Roboto, sans-serif; background:#fafafa; }
+    main { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+    .toolbar { display:flex; gap: 8px; flex-wrap:wrap; margin-bottom:16px; }
+    .toolbar input, .toolbar button { padding: 10px 12px; border-radius: 8px; border:1px solid #ccc; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
+    .card { border:1px solid #e3e3e3; background:#fff; border-radius:16px; padding:16px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .muted { color:#666; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <espe-header
+    logo-src="./assets/logo-espe.png"
+    categories='[{"label":"Inicio","link":"#"},{"label":"Hábitos","link":"#habitos"}]'
+    login-url="#login"
+    signup-url="#signup"
+    cart-count="0"
+  >
+    <input slot="search" type="search" id="searchBox" placeholder="Buscar hábito…" />
+  </espe-header>
+
+  <main>
+    <section class="toolbar">
+      <input id="newHabit" type="text" placeholder="Nueva meta: beber agua, leer 20 min…" />
+      <button id="addBtn">Agregar</button>
+      <button id="clearDoneBtn">Limpiar completados</button>
+    </section>
+
+    <!-- Tarjetas de hábitos -->
+    <section id="cards" class="grid" aria-live="polite"></section>
+    <p id="emptyState" class="muted" style="display:none">Aún no tienes hábitos. ¡Agrega el primero arriba! 👍</p>
+
+    <!-- Productos -->
+    <section class="grid" aria-live="polite">
+      <espe-product-card
+        title="Camiseta ESPE"
+        description="Algodón orgánico, edición limitada."
+        price="$14.99"
+        status="Disponible"
+        button-theme="green"
+        image-url="./assets/cam-espe.jpg">
+      </espe-product-card>
+
+      <espe-product-card
+        tema="oscuro"
+        title="Gorra ESPE"
+        description="Visera curva, ajustable."
+        price="$9.50"
+        status="Sin stock"
+        button-theme="yellow">
+      </espe-product-card>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <espe-footer
+    logo-src="./assets/logo-espe.png"
+    addresses='["Sangolquí","Santo Domingo","Latacunga","Santa Elena"]'
+    contacts='["info@espe.edu.ec","+593 2 398-9400"]'
+    payment-logos='["./assets/icons/icon-192.png"]'
+  ></espe-footer>
+
+  <!-- Componentes -->
+  <script type="module" src="./components/espe-header.js"></script>
+  <script type="module" src="./components/espe-footer.js"></script>
+  <script type="module" src="./components/espe-product-card.js"></script>
+
+  <!-- Lógica -->
+  <script type="module" src="./app.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>

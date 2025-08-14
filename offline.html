@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sin conexión – PWA Showcase</title>
+  <style>
+    :root {
+      --primary: #006935;
+      --muted: #6b7280;
+      --card-bg: #fff;
+      --border: #e5e7eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card-bg: #1f2937;
+        --border: #374151;
+        --muted: #9ca3af;
+      }
+      body { background:#0b0f14; color:#e5e7eb; }
+    }
+
+    body {
+      font-family: system-ui, Arial, Roboto, sans-serif;
+      margin: 40px 16px;
+      display: grid;
+      place-items: center;
+      min-height: 100dvh;
+    }
+
+    .wrap { max-width: 720px; width: 100%; }
+    .card {
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    h1 { margin: 0 0 8px; color: var(--primary); }
+    p { margin: 6px 0; color: var(--muted); }
+
+    .actions {
+      display:flex; flex-wrap:wrap; gap: 10px; margin-top: 18px;
+    }
+    .btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #111827;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn { background:#111827; color:#e5e7eb; }
+    }
+
+    .tip {
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+    .small { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Estás sin conexión</h1>
+      <p>Algunas funciones que requieren Internet no están disponibles en este momento.</p>
+      <p class="small">Lo que ya visitaste se mantiene gracias al modo offline (caché del Service Worker).</p>
+
+      <div class="actions">
+        <a class="btn" href="./index.html">Reintentar</a>
+        <a class="btn" href="./index.html#habitos">Ver hábitos cacheados</a>
+      </div>
+
+      <p class="tip">Consejo: cuando vuelvas a tener Internet, recarga la página para sincronizar y obtener los datos más recientes.</p>
+    </div>
+  </div>
+</body>
+</html>
